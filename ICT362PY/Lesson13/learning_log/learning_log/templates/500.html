@@ -1,0 +1,29 @@
+{% extends "learning_logs/base.html" %}
+
+{% block page_header %}
+  <h1>Something Went Wrong</h1>
+{% endblock page_header %}
+
+{% block content %}
+
+  <div class="p-4 mb-4 bg-light border rounded-3">
+
+    <h2 class="mb-3">500</h2>
+
+    <p class="lead">
+      There has been an internal error.
+    </p>
+
+    <p class="text-muted">
+      The server was unable to complete your request.
+      Please try again later.
+    </p>
+
+    <a class="btn btn-primary"
+       href="{% url 'learning_logs:index' %}">
+      Return Home
+    </a>
+
+  </div>
+
+{% endblock content %}
