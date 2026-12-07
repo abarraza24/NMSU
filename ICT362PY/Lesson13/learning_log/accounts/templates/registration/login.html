@@ -2,13 +2,62 @@
 {% load django_bootstrap5 %}
 
 {% block page_header %}
-    <h2>Log in to your account.</h2>
+
+  <div class="text-center">
+    <h2>Log in to Your Account</h2>
+
+    <p class="text-muted mb-0">
+      Continue working on your Learning Log.
+    </p>
+  </div>
+
 {% endblock page_header %}
 
+
 {% block content %}
-    <form action="{% url 'accounts:login' %}" method="post">
-        {% csrf_token %}
-        {% bootstrap_form form %}
-        {% bootstrap_button button_type="submit" content="Log In" %}
-    </form>
+
+  <div class="row justify-content-center py-4">
+
+  <div class="col-md-8 col-lg-6">
+
+    <div class="card shadow-sm">
+
+      <div class="card-body p-5">
+
+        <h4 class="card-title text-center mb-4">
+          Welcome Back
+        </h4>
+
+        <form action="{% url 'accounts:login' %}" method="post">
+
+          {% csrf_token %}
+
+          {% bootstrap_form form %}
+
+          <div class="d-grid mt-4">
+            {% bootstrap_button button_type="submit" content="Log In" %}
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="card-footer bg-light text-center py-3">
+
+        <span class="text-muted">
+          Don't have an account?
+        </span>
+
+        <a href="{% url 'accounts:register' %}">
+          Register
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
 {% endblock content %}

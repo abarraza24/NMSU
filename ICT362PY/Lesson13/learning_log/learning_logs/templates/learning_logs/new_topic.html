@@ -2,17 +2,49 @@
 {% load django_bootstrap5 %}
 
 {% block page_header %}
-  <h2>Add a New Topic</h2>
+
+  <div class="text-center">
+
+    <h2>Add a New Topic</h2>
+
+    <p class="text-muted mb-0">
+      Create a topic to start tracking what you are learning.
+    </p>
+
+  </div>
+
 {% endblock page_header %}
+
 
 {% block content %}
 
-  <form action="{% url 'learning_logs:new_topic' %}" method="post">
-    {% csrf_token %}
+  <div class="row justify-content-center py-3">
 
-    {% bootstrap_form form %}
+    <div class="col-md-8 col-lg-6">
 
-    {% bootstrap_button button_type="submit" content="Add Topic" %}
-  </form>
+      <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+          <form action="{% url 'learning_logs:new_topic' %}"
+                method="post">
+
+            {% csrf_token %}
+
+            {% bootstrap_form form %}
+
+            <div class="d-grid mt-3">
+              {% bootstrap_button button_type="submit" content="Add Topic" %}
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 
 {% endblock content %}

@@ -4,13 +4,13 @@
 {% block page_header %}
 
   <div class="p-3 mb-4 bg-light border rounded-3">
-    <div class="container-fluid py-4">
+    <div class="container-fluid py-4 text-center">
 
       <h1 class="display-3">
         Alexis Barraza's Learning Log
       </h1>
 
-      <p class="lead">
+      <p class="lead mx-auto" style="max-width: 850px;">
         This is my Learning Log for ICT 362: Software Technology II.
         Keep track of topics, write learning entries, and document
         what you are working on.
@@ -40,84 +40,23 @@
 
 {% block content %}
 
-
 {% if user.is_authenticated %}
-
-  <!-- Recently Working On -->
-  <div class="d-flex justify-content-between align-items-center mb-3">
-
-    <h2>Recently Working On</h2>
-
-    <a href="{% url 'learning_logs:topics' %}">
-      View all topics
-    </a>
-
-  </div>
-
-
-  <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
-
-    {% for topic in recent_topics %}
-
-      <div class="col">
-        <div class="card h-100 shadow-sm">
-
-          <div class="card-body">
-
-            <h4 class="card-title">
-              {{ topic.text }}
-            </h4>
-
-            <p class="card-text text-muted">
-              Continue working on this learning log.
-            </p>
-
-          </div>
-
-          <div class="card-footer bg-transparent border-0">
-
-            <a class="btn btn-outline-primary"
-               href="{% url 'learning_logs:topic' topic.id %}">
-              View Entries
-            </a>
-
-          </div>
-
-        </div>
-      </div>
-
-    {% empty %}
-
-      <div class="col-12">
-        <div class="alert alert-secondary">
-          You haven't created any topics yet.
-        </div>
-      </div>
-
-    {% endfor %}
-
-  </div>
-
 
   <!-- Recent Entries -->
   <div class="d-flex justify-content-between align-items-center mb-3">
-
     <h2>Recent Entries</h2>
-
   </div>
 
 
   {% if recent_entries %}
 
+    {% if recent_entries|length > 2 %}
 
-    {% if recent_entries|length > 3 %}
-
-      <!-- Carousel when more than 3 recent entries -->
+      <!-- Carousel when more than 2 recent entries -->
       <div id="recentEntriesCarousel"
            class="carousel carousel-dark slide"
            data-bs-ride="carousel"
-           data-bs-interval="5000"
-      >
+           data-bs-interval="5000">
 
         <div class="carousel-inner">
 
@@ -246,14 +185,78 @@
   {% endif %}
 
 
+ 
+
+
+  <!-- Recently Working On -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Recently Working On</h2>
+
+    <a href="{% url 'learning_logs:topics' %}">
+      View all topics
+    </a>
+
+  </div>
+
+
+  <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+
+    {% for topic in recent_topics %}
+
+      <div class="col">
+
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-body">
+
+            <h4 class="card-title">
+              {{ topic.text }}
+            </h4>
+
+            <p class="card-text text-muted">
+              Continue working on this learning log.
+            </p>
+
+          </div>
+
+          <div class="card-footer bg-transparent border-0">
+
+            <a class="btn btn-outline-primary"
+               href="{% url 'learning_logs:topic' topic.id %}">
+              View Entries
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    {% empty %}
+
+      <div class="col-12">
+
+        <div class="alert alert-secondary">
+          You haven't created any topics yet.
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+
 {% else %}
 
   <!-- Logged-out landing page -->
-
   <div class="row g-4">
 
     <div class="col-md-4">
+
       <div class="card h-100 shadow-sm">
+
         <div class="card-body">
 
           <h4>Topics</h4>
@@ -263,12 +266,16 @@
           </p>
 
         </div>
+
       </div>
+
     </div>
 
 
     <div class="col-md-4">
+
       <div class="card h-100 shadow-sm">
+
         <div class="card-body">
 
           <h4>Learning Entries</h4>
@@ -278,12 +285,16 @@
           </p>
 
         </div>
+
       </div>
+
     </div>
 
 
     <div class="col-md-4">
+
       <div class="card h-100 shadow-sm">
+
         <div class="card-body">
 
           <h4>Developer Friendly</h4>
@@ -294,12 +305,13 @@
           </p>
 
         </div>
+
       </div>
+
     </div>
 
   </div>
 
 {% endif %}
-
 
 {% endblock content %}

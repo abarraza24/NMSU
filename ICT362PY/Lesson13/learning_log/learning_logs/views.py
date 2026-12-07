@@ -138,3 +138,7 @@ def edit_entry(request, entry_id):
     context = {'entry': entry, 'topic': topic, 'form': form}
     return render(request, 'learning_logs/edit_entry.html', context)
     
+    
+#def test_500(request):
+   # """Temp test the custom 500 page."""
+    #raise Exception("Testing custom 500 page")

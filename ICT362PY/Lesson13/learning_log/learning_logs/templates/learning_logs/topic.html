@@ -6,16 +6,20 @@
   <div class="d-flex justify-content-between align-items-center">
 
     <div>
-      <h1>{{ topic.text }}</h1>
 
-      <p class="lead mb-0">
+      <h1 class="mb-1">
+        {{ topic.text }}
+      </h1>
+
+      <p class="lead text-muted mb-0">
         My learning notes and entries for this topic.
       </p>
+
     </div>
 
-    <a class="btn btn-primary"
+    <a class="btn btn-primary btn-lg"
        href="{% url 'learning_logs:new_entry' topic.id %}">
-      Add Entry
+      + Add Entry
     </a>
 
   </div>
@@ -27,9 +31,9 @@
 
   {% for entry in entries %}
 
-    <div class="card mb-4 shadow-sm">
+    <div class="card mb-4 shadow border-0">
 
-      <div class="card-header d-flex justify-content-between align-items-center">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
 
         <span class="text-muted">
           {{ entry.date_added|date:'M d, Y g:i A' }}
@@ -42,11 +46,12 @@
 
       </div>
 
-      <div class="card-body">
 
-        <h5 class="card-title">
+      <div class="card-body p-4">
+
+        <span class="badge text-bg-light border mb-3">
           Learning Entry
-        </h5>
+        </span>
 
         <div class="card-text entry-content">
           {{ entry.text|markdown_entry }}
@@ -59,9 +64,27 @@
   {% empty %}
 
     <div class="alert alert-secondary">
-      There are no entries for this topic yet.
+
+      <h5>No entries yet.</h5>
+
+      <p class="mb-3">
+        Add your first learning entry for this topic.
+      </p>
+
+      <a class="btn btn-primary"
+         href="{% url 'learning_logs:new_entry' topic.id %}">
+        Add Entry
+      </a>
+
     </div>
 
   {% endfor %}
+
+  <script>
+    document.querySelectorAll('.entry-content a').forEach(link => {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
+  </script>
 
 {% endblock content %}

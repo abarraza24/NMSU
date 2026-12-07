@@ -141,26 +141,45 @@
 
 
   function addLink() {
-    const editor = getEditor();
+  const editor = getEditor();
 
-    const start = editor.selectionStart;
-    const end = editor.selectionEnd;
+  const start = editor.selectionStart;
+  const end = editor.selectionEnd;
 
-    const selectedText =
-      editor.value.substring(start, end) || 'link text';
+  const selectedText =
+    editor.value.substring(start, end);
 
-    const markdown =
-      '[' + selectedText + '](https://example.com)';
+  let url = prompt('Enter the URL:');
 
-    editor.setRangeText(
-      markdown,
-      start,
-      end,
-      'end'
-    );
-
-    editor.focus();
+  if (!url) {
+    return;
   }
+
+  // Remove extra spaces.
+  url = url.trim();
+
+  // Add https:// if the user didn't include http:// or https://.
+  if (!/^https?:\/\//i.test(url)) {
+    url = 'https://' + url;
+  }
+
+  // Use selected text as the label.
+  // If nothing is selected, use the URL itself.
+  const linkText =
+    selectedText || url.replace(/^https?:\/\//i, '');
+
+  const markdown =
+    '[' + linkText + '](' + url + ')';
+
+  editor.setRangeText(
+    markdown,
+    start,
+    end,
+    'end'
+  );
+
+  editor.focus();
+}
 
 
   function addList() {

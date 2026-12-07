@@ -3,29 +3,45 @@
 
 {% block page_header %}
 
-  <h2>Add a New Entry</h2>
+  <div>
 
-  <p class="lead">
-    Topic:
-    <a href="{% url 'learning_logs:topic' topic.id %}">
-      {{ topic }}
-    </a>
-  </p>
+    <h2>Add a New Entry</h2>
+
+    <p class="lead text-muted mb-0">
+      Topic:
+      <a href="{% url 'learning_logs:topic' topic.id %}">
+        {{ topic }}
+      </a>
+    </p>
+
+  </div>
 
 {% endblock page_header %}
 
 
 {% block content %}
 
-  <form action="{% url 'learning_logs:new_entry' topic.id %}"
-        method="post">
+  <div class="card shadow-sm border-0">
 
-    {% csrf_token %}
+    <div class="card-body p-4">
 
-    {% include "learning_logs/entry_editor.html" %}
+      <form action="{% url 'learning_logs:new_entry' topic.id %}"
+            method="post">
 
-    {% bootstrap_button button_type="submit" content="Add Entry" %}
+        {% csrf_token %}
 
-  </form>
+        <h5 class="mb-3">
+          Learning Entry
+        </h5>
+
+        {% include "learning_logs/entry_editor.html" %}
+
+        {% bootstrap_button button_type="submit" content="Add Entry" %}
+
+      </form>
+
+    </div>
+
+  </div>
 
 {% endblock content %}

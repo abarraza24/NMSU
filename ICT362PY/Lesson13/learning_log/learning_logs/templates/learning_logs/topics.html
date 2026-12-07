@@ -1,19 +1,28 @@
 {% extends 'learning_logs/base.html' %}
 
 {% block page_header %}
+
   <div class="d-flex justify-content-between align-items-center">
+
     <div>
-      <h1>My Learning Logs</h1>
-      <p class="lead mb-0">
+
+      <h1 class="mb-1">
+        My Learning Logs
+      </h1>
+
+      <p class="lead text-muted mb-0">
         Topics I am currently learning and keeping notes about.
       </p>
+
     </div>
 
-    <a class="btn btn-primary"
+    <a class="btn btn-primary btn-lg"
        href="{% url 'learning_logs:new_topic' %}">
-      Add Topic
+      + Add Topic
     </a>
+
   </div>
+
 {% endblock page_header %}
 
 
@@ -24,36 +33,81 @@
     {% for topic in topics %}
 
       <div class="col">
-        <div class="card h-100 shadow-sm">
 
-          <div class="card-body">
+        <div class="card h-100 shadow border-0">
 
-            <h4 class="card-title">
+          <div class="card-body p-4">
+
+            <span class="badge text-bg-light border mb-3">
+              Learning Topic
+            </span>
+
+            <h3 class="card-title">
               {{ topic.text }}
-            </h4>
+            </h3>
 
             <p class="card-text text-muted">
-              View my notes and entries for this topic.
+              Keep track of notes, ideas, and what I have learned
+              about this topic.
             </p>
 
           </div>
 
-          <div class="card-footer bg-transparent border-0">
-            <a class="btn btn-outline-primary"
-               href="{% url 'learning_logs:topic' topic.id %}">
-              View Entries
-            </a>
+
+          <div class="card-footer bg-white border-0 px-4 pb-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+              <small class="text-muted">
+                {{ topic.entry_set.count }}
+                {% if topic.entry_set.count == 1 %}
+                  entry
+                {% else %}
+                  entries
+                {% endif %}
+              </small>
+
+              <small class="text-muted">
+                Learning Log
+              </small>
+
+            </div>
+
+            <div class="d-grid">
+
+              <a class="btn btn-outline-primary"
+                 href="{% url 'learning_logs:topic' topic.id %}">
+                View Entries
+              </a>
+
+            </div>
+
           </div>
 
         </div>
+
       </div>
 
     {% empty %}
 
-      <div class="col">
+      <div class="col-12">
+
         <div class="alert alert-secondary">
-          No topics have been added yet.
+
+          <h5>No topics yet.</h5>
+
+          <p class="mb-3">
+            Create your first topic to start keeping track
+            of what you are learning.
+          </p>
+
+          <a class="btn btn-primary"
+             href="{% url 'learning_logs:new_topic' %}">
+            Add Topic
+          </a>
+
         </div>
+
       </div>
 
     {% endfor %}

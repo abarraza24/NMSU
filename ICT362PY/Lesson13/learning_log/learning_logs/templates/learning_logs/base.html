@@ -12,17 +12,17 @@
   {% bootstrap_javascript %}
 </head>
 
-<body>
+<body class="bg-dark">
 
-  <nav class="navbar navbar-expand-md navbar-light bg-light mb-4 border">
+  <nav class="navbar navbar-expand-md navbar-light bg-white mb-4 border-bottom shadow-sm py-3">
+
     <div class="container-fluid">
 
-      <!-- Home / Brand -->
-      <a class="navbar-brand" href="{% url 'learning_logs:index' %}">
+      <a class="navbar-brand fw-semibold"
+         href="{% url 'learning_logs:index' %}">
         Alexis Barraza's Learning Log
       </a>
 
-      <!-- Button shown on smaller screens -->
       <button
         class="navbar-toggler"
         type="button"
@@ -33,64 +33,76 @@
         aria-label="Toggle navigation">
 
         <span class="navbar-toggler-icon"></span>
+
       </button>
 
-      <div class="collapse navbar-collapse" id="navbarCollapse">
 
-        <!-- Left side links -->
+      <div class="collapse navbar-collapse"
+           id="navbarCollapse">
+
         <ul class="navbar-nav me-auto mb-2 mb-md-0">
 
           <li class="nav-item">
+
             <a class="nav-link"
                href="{% url 'learning_logs:topics' %}">
               Topics
             </a>
+
           </li>
 
         </ul>
 
-        <!-- Right side account links -->
+
         <ul class="navbar-nav ms-auto mb-2 mb-md-0">
 
           {% if user.is_authenticated %}
 
             <li class="nav-item">
-              <span class="navbar-text me-2">
+
+              <span class="navbar-text me-3">
                 Hello, {{ user.username }}.
               </span>
+
             </li>
 
           {% else %}
 
             <li class="nav-item">
+
               <a class="nav-link"
                  href="{% url 'accounts:register' %}">
                 Register
               </a>
+
             </li>
 
             <li class="nav-item">
+
               <a class="nav-link"
                  href="{% url 'accounts:login' %}">
                 Log in
               </a>
+
             </li>
 
           {% endif %}
 
         </ul>
 
-        <!-- Logout -->
+
         {% if user.is_authenticated %}
 
-          <form action="{% url 'accounts:logout' %}" method="post">
+          <form action="{% url 'accounts:logout' %}"
+                method="post">
+
             {% csrf_token %}
 
-            <button
-              name="submit"
-              class="btn btn-outline-secondary btn-sm">
+            <button name="submit"
+                    class="btn btn-outline-secondary btn-sm">
               Log out
             </button>
+
           </form>
 
         {% endif %}
@@ -98,13 +110,13 @@
       </div>
 
     </div>
+
   </nav>
 
 
-  <!-- Main page content -->
-  <main class="container">
+  <main class="container bg-white rounded-3 shadow-sm p-5 mb-5">
 
-    <div class="pb-2 mb-2 border-bottom">
+    <div class="pb-2 mb-4 border-bottom">
       {% block page_header %}{% endblock page_header %}
     </div>
 
