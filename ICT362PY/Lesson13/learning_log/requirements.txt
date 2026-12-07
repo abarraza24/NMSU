@@ -1,8 +1,10 @@
 asgiref==3.13.0
 Django==5.2.19
 django-bootstrap5==26.4
+gunicorn==27.0.1
 Markdown==3.11.4
 nh3==0.3.8
 python-dotenv==1.2.4
 sqlparse==0.6.1
 tzdata==2026.6
+whitenoise==6.12.0
