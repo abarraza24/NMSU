@@ -1,16 +1,305 @@
-{% extends 'learning_logs/base.html' %}
+{% extends "learning_logs/base.html" %}
+{% load markdown_extras %}
+
+{% block page_header %}
+
+  <div class="p-3 mb-4 bg-light border rounded-3">
+    <div class="container-fluid py-4">
+
+      <h1 class="display-3">
+        Alexis Barraza's Learning Log
+      </h1>
+
+      <p class="lead">
+        This is my Learning Log for ICT 362: Software Technology II.
+        Keep track of topics, write learning entries, and document
+        what you are working on.
+      </p>
+
+      {% if user.is_authenticated %}
+
+        <a class="btn btn-primary btn-lg mt-1"
+           href="{% url 'learning_logs:topics' %}">
+          View My Topics
+        </a>
+
+      {% else %}
+
+        <a class="btn btn-primary btn-lg mt-1"
+           href="{% url 'accounts:register' %}">
+          Register &raquo;
+        </a>
+
+      {% endif %}
+
+    </div>
+  </div>
+
+{% endblock page_header %}
+
 
 {% block content %}
 
-  <div style="max-width: 700px; margin: 40px auto; font-family: Arial, sans-serif;">
 
-    <h1>Alexis Barraza's Learning Log for ICT 362: Software Technology II Class</h1>
+{% if user.is_authenticated %}
 
-    <p style="font-size: 18px; line-height: 1.6;">
-      Learning Log helps you keep track of your learning
-      for any topic you're interested in.
-    </p>
+  <!-- Recently Working On -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Recently Working On</h2>
+
+    <a href="{% url 'learning_logs:topics' %}">
+      View all topics
+    </a>
 
   </div>
+
+
+  <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+
+    {% for topic in recent_topics %}
+
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-body">
+
+            <h4 class="card-title">
+              {{ topic.text }}
+            </h4>
+
+            <p class="card-text text-muted">
+              Continue working on this learning log.
+            </p>
+
+          </div>
+
+          <div class="card-footer bg-transparent border-0">
+
+            <a class="btn btn-outline-primary"
+               href="{% url 'learning_logs:topic' topic.id %}">
+              View Entries
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+
+    {% empty %}
+
+      <div class="col-12">
+        <div class="alert alert-secondary">
+          You haven't created any topics yet.
+        </div>
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+
+  <!-- Recent Entries -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>Recent Entries</h2>
+
+  </div>
+
+
+  {% if recent_entries %}
+
+
+    {% if recent_entries|length > 3 %}
+
+      <!-- Carousel when more than 3 recent entries -->
+      <div id="recentEntriesCarousel"
+           class="carousel carousel-dark slide"
+           data-bs-ride="carousel"
+           data-bs-interval="5000"
+      >
+
+        <div class="carousel-inner">
+
+          {% for entry in recent_entries %}
+
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+              <div class="card shadow-sm mx-auto mb-4"
+                   style="max-width: 800px;">
+
+                <div class="card-header">
+
+                  <span class="text-muted">
+                    {{ entry.date_added|date:'M d, Y g:i A' }}
+                  </span>
+
+                </div>
+
+                <div class="card-body">
+
+                  <h4 class="card-title">
+                    {{ entry.topic.text }}
+                  </h4>
+
+                  <p class="card-text">
+                    {{ entry.text|markdown_entry|striptags|truncatechars:180 }}
+                  </p>
+
+                  <a class="btn btn-outline-primary"
+                     href="{% url 'learning_logs:topic' entry.topic.id %}">
+                    View Entry
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          {% endfor %}
+
+        </div>
+
+
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#recentEntriesCarousel"
+                data-bs-slide="prev">
+
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Previous</span>
+
+        </button>
+
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#recentEntriesCarousel"
+                data-bs-slide="next">
+
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Next</span>
+
+        </button>
+
+      </div>
+
+
+    {% else %}
+
+      <!-- Normal cards when there are 3 or fewer entries -->
+      <div class="row g-4">
+
+        {% for entry in recent_entries %}
+
+          <div class="col-md-4">
+
+            <div class="card h-100 shadow-sm">
+
+              <div class="card-header">
+
+                <small class="text-muted">
+                  {{ entry.date_added|date:'M d, Y g:i A' }}
+                </small>
+
+              </div>
+
+              <div class="card-body">
+
+                <h5 class="card-title">
+                  {{ entry.topic.text }}
+                </h5>
+
+                <p class="card-text">
+                  {{ entry.text|markdown_entry|striptags|truncatechars:140 }}
+                </p>
+
+              </div>
+
+              <div class="card-footer bg-transparent border-0">
+
+                <a class="btn btn-sm btn-outline-primary"
+                   href="{% url 'learning_logs:topic' entry.topic.id %}">
+                  View
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+
+
+  {% else %}
+
+    <div class="alert alert-secondary">
+      You don't have any learning entries yet.
+    </div>
+
+  {% endif %}
+
+
+{% else %}
+
+  <!-- Logged-out landing page -->
+
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+
+          <h4>Topics</h4>
+
+          <p>
+            Organize what you're learning into separate topics.
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+
+          <h4>Learning Entries</h4>
+
+          <p>
+            Keep notes and track what you learn over time.
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+
+          <h4>Developer Friendly</h4>
+
+          <p>
+            Use Markdown, code snippets, lists, links, and emojis
+            in your learning notes.
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+{% endif %}
+
 
 {% endblock content %}

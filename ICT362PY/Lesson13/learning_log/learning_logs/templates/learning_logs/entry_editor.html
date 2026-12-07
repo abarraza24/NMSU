@@ -1,0 +1,199 @@
+<div class="border rounded-3 overflow-hidden mb-3">
+
+  <!-- Formatting toolbar -->
+  <div class="d-flex flex-wrap gap-1 p-2 bg-light border-bottom">
+
+    <button type="button"
+            class="btn btn-sm btn-light fw-bold"
+            title="Bold"
+            onclick="wrapText('**', '**')">
+      B
+    </button>
+
+    <button type="button"
+            class="btn btn-sm btn-light fst-italic"
+            title="Italic"
+            onclick="wrapText('*', '*')">
+      I
+    </button>
+
+    <button type="button"
+            class="btn btn-sm btn-light"
+            title="Inline code"
+            onclick="wrapText('`', '`')">
+      &lt;/&gt;
+    </button>
+
+    <button type="button"
+            class="btn btn-sm btn-light"
+            title="Code block"
+            onclick="wrapText('\n```\n', '\n```\n')">
+      { }
+    </button>
+
+    <button type="button"
+            class="btn btn-sm btn-light"
+            title="Link"
+            onclick="addLink()">
+      🔗
+    </button>
+
+    <button type="button"
+            class="btn btn-sm btn-light"
+            title="Bullet list"
+            onclick="addList()">
+      ☷
+    </button>
+
+    <!-- Emoji dropdown -->
+    <div class="dropdown">
+      <button type="button"
+              class="btn btn-sm btn-light dropdown-toggle"
+              data-bs-toggle="dropdown">
+        😀
+      </button>
+
+      <div class="dropdown-menu p-2">
+        <button type="button"
+                class="btn btn-light"
+                onclick="insertText('😀')">😀</button>
+
+        <button type="button"
+                class="btn btn-light"
+                onclick="insertText('👍')">👍</button>
+
+        <button type="button"
+                class="btn btn-light"
+                onclick="insertText('🚀')">🚀</button>
+
+        <button type="button"
+                class="btn btn-light"
+                onclick="insertText('💻')">💻</button>
+
+        <button type="button"
+                class="btn btn-light"
+                onclick="insertText('🔥')">🔥</button>
+
+        <button type="button"
+                class="btn btn-light"
+                onclick="insertText('✅')">✅</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Django textarea -->
+  <div class="p-2">
+    {{ form.text }}
+
+    {% if form.text.errors %}
+      <div class="text-danger mt-2">
+        {{ form.text.errors }}
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+
+<!--JS Script -->
+<script> 
+
+  function getEditor() {
+    return document.getElementById('id_text');
+  }
+
+
+  function wrapText(before, after) {
+    const editor = getEditor();
+
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+
+    const selectedText = editor.value.substring(start, end);
+
+    editor.setRangeText(
+      before + selectedText + after,
+      start,
+      end,
+      'select'
+    );
+
+    editor.focus();
+  }
+
+
+  function insertText(text) {
+    const editor = getEditor();
+
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+
+    editor.setRangeText(
+      text,
+      start,
+      end,
+      'end'
+    );
+
+    editor.focus();
+  }
+
+
+  function addLink() {
+    const editor = getEditor();
+
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+
+    const selectedText =
+      editor.value.substring(start, end) || 'link text';
+
+    const markdown =
+      '[' + selectedText + '](https://example.com)';
+
+    editor.setRangeText(
+      markdown,
+      start,
+      end,
+      'end'
+    );
+
+    editor.focus();
+  }
+
+
+  function addList() {
+    const editor = getEditor();
+
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+
+    const selectedText =
+      editor.value.substring(start, end);
+
+    if (selectedText) {
+      const list = selectedText
+        .split('\n')
+        .map(line => '- ' + line)
+        .join('\n');
+
+      editor.setRangeText(
+        list,
+        start,
+        end,
+        'end'
+      );
+    } else {
+      editor.setRangeText(
+        '- ',
+        start,
+        end,
+        'end'
+      );
+    }
+
+    editor.focus();
+  }
+
+</script>

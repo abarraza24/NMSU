@@ -1,30 +1,62 @@
 {% extends 'learning_logs/base.html' %}
 
+{% block page_header %}
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h1>My Learning Logs</h1>
+      <p class="lead mb-0">
+        Topics I am currently learning and keeping notes about.
+      </p>
+    </div>
+
+    <a class="btn btn-primary"
+       href="{% url 'learning_logs:new_topic' %}">
+      Add Topic
+    </a>
+  </div>
+{% endblock page_header %}
+
+
 {% block content %}
 
-  <div style="max-width: 700px; margin: 40px auto; font-family: Arial, sans-serif;">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 
-    <h1 style="font-size: 36px; margin-bottom: 10px;">
-      Learning Log Topics
-    </h1>
+    {% for topic in topics %}
 
-    <p style="font-size: 18px; color: #555;">
-      Choose a topic below to view what I am learning.
-    </p>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
 
-    <hr>
+          <div class="card-body">
 
-    <ul style="font-size: 22px; line-height: 2;">
-      {% for topic in topics %}
-        <li>
-          <a href="{% url 'learning_logs:topic' topic.id %}">
-            {{ topic.text }}
-          </a>
-        </li>
-      {% empty %}
-        <li>No topics have been added yet.</li>
-      {% endfor %}
-    </ul>
+            <h4 class="card-title">
+              {{ topic.text }}
+            </h4>
+
+            <p class="card-text text-muted">
+              View my notes and entries for this topic.
+            </p>
+
+          </div>
+
+          <div class="card-footer bg-transparent border-0">
+            <a class="btn btn-outline-primary"
+               href="{% url 'learning_logs:topic' topic.id %}">
+              View Entries
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    {% empty %}
+
+      <div class="col">
+        <div class="alert alert-secondary">
+          No topics have been added yet.
+        </div>
+      </div>
+
+    {% endfor %}
 
   </div>
 
